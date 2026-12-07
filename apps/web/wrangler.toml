@@ -1,0 +1,25 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "nico-music-player-web"
+main = ".output/server/index.mjs"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# music.nico.fans をこの Worker の Custom Domain にする（DNS レコードと証明書は deploy 時に自動作成される）。
+# /api/* は API Worker の Route が優先される
+routes = [{ pattern = "music.nico.fans", custom_domain = true }]
+
+[assets]
+directory = ".output/public"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+# SSR から API を呼ぶときは Service Binding を使い、外部ネットワークを経由しない
+[[services]]
+binding = "API"
+service = "nico-music-player-api"
+
+[vars]
+# 本番のオリジン（OGP・sitemap 用）。ローカル開発（nuxt dev）では nuxt.config.ts の既定値 localhost が使われる
+NUXT_PUBLIC_SITE_URL = "https://music.nico.fans"

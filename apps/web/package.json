@@ -1,0 +1,31 @@
+{
+  "name": "@nico/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 3000",
+    "build": "nuxt build",
+    "preview": "wrangler dev --port 3000",
+    "deploy": "nuxt build && wrangler deploy",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nico/shared": "workspace:*",
+    "@pinia/nuxt": "^1.0.3",
+    "hono": "^4.13.21",
+    "nuxt": "^4.7.0",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.1"
+  },
+  "devDependencies": {
+    "@nico/api": "workspace:*",
+    "typescript": "~5.9.3",
+    "vitest": "~4.1.12",
+    "vue-tsc": "^3.3.14",
+    "wrangler": "^4.168.0"
+  }
+}

@@ -1,0 +1,10 @@
+# ローカル開発用の環境変数。`.dev.vars` にコピーして値を設定する（.dev.vars はコミットしない）
+APP_ORIGIN=http://localhost:3000
+EDGE_CACHE=off
+# ローカル（localhost へのリクエスト）に限り、管理 API の Access JWT 検証を省略する。本番には設定しないこと
+ADMIN_DEV_BYPASS=true
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+YOUTUBE_API_KEY=
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=

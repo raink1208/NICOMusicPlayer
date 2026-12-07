@@ -1,0 +1,32 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "nico-music-player-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# music.nico.fans/api/* をこの Worker に振り分ける。
+# ホスト全体は Web Worker の Custom Domain だが、Route は Custom Domain より先に評価されるので /api/* はこちらに来る
+routes = [{ pattern = "music.nico.fans/api/*", zone_name = "nico.fans" }]
+
+[observability]
+enabled = true
+
+[vars]
+# フロントエンドのオリジン（OAuth のリダイレクト先と CSRF の検証に使う）。ローカルは .dev.vars、テストは vitest.config.ts で上書きする
+APP_ORIGIN = "https://music.nico.fans"
+# 公開 GET をエッジ（Cache API）でキャッシュするか
+EDGE_CACHE = "on"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nico-music-player"
+# `wrangler d1 create nico-music-player` で作成した ID に置き換える
+database_id = "528e514b-5f79-4d90-983c-cd77cc792915"
+migrations_dir = "migrations"
+
+[triggers]
+# 毎日 18:00 UTC（日本時間 03:00）に動画の公開状態をチェックする
+crons = ["0 18 * * *"]
+
+# シークレット（`wrangler secret put` で設定。ローカルは .dev.vars）
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, YOUTUBE_API_KEY, ACCESS_TEAM_DOMAIN, ACCESS_AUD

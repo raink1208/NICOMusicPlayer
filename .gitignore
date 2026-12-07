@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.output/
+.nuxt/
+.nitro/
+.wrangler/
+.data/
+.dev.vars
+.env
+*.log
+coverage/
