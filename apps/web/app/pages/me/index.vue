@@ -72,6 +72,6 @@ useSeoMeta({ title: 'アカウント設定', robots: 'noindex' })
   font-size: 0.85rem;
 }
 .danger-zone {
-  border-color: #f1c5c0;
+  border-color: var(--danger-border);
 }
 </style>

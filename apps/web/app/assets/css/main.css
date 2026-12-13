@@ -11,15 +11,68 @@
   --accent: #b3195a;
   --accent-strong: #8e1047;
   --accent-soft: #fce4ee;
+  /** --accent を背景にしたときの文字色 */
+  --on-accent: #ffffff;
   --danger: #b42318;
+  --danger-soft: #fde8e6;
+  --danger-border: #f1c5c0;
+  --warn: #8a5a00;
+  --warn-border: #e8b04b;
   --ok: #1d6b3a;
+  --header-bg: rgb(255 255 255 / 92%);
+  --overlay: rgb(30 10 20 / 45%);
+  --toast-bg: #2b1d25;
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 1px 2px rgb(60 20 40 / 6%), 0 4px 16px rgb(60 20 40 / 6%);
+  --shadow-up: 0 -4px 16px rgb(60 20 40 / 10%);
   --header-h: 56px;
   --dock-w: 400px;
   --font: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
-  color-scheme: light;
+  color-scheme: light dark;
+}
+
+/* ---- ダークモード（OS の設定に従う） ----
+ * テキスト用の色は --surface-2 に対してコントラスト比 4.5:1 以上
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #170f13;
+    --surface: #21161c;
+    --surface-2: #2c1e25;
+    --text: #f5e8ee;
+    --muted: #c2a9b6;
+    --border: #3d2a34;
+    --accent: #ff7fb1;
+    --accent-strong: #ffa6c9;
+    --accent-soft: #3d1a2c;
+    --on-accent: #1f0a14;
+    --danger: #ff8a7a;
+    --danger-soft: #3e1a17;
+    --danger-border: #6b2c25;
+    --warn: #f0c060;
+    --warn-border: #a8771f;
+    --ok: #6fd49a;
+    --header-bg: rgb(23 15 19 / 88%);
+    --overlay: rgb(0 0 0 / 60%);
+    --toast-bg: #3a2a32;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 30%);
+    --shadow-up: 0 -4px 16px rgb(0 0 0 / 40%);
+  }
+}
+
+/* ---- 再生中の歌唱者のテーマカラー（--singer-l / --singer-d は utils/themeColor.ts で調整済みの色） ---- */
+.has-singer-color {
+  --accent: var(--singer-l);
+  --accent-strong: color-mix(in srgb, var(--singer-l) 80%, #000);
+  --accent-soft: color-mix(in srgb, var(--singer-l) 12%, #fff);
+}
+@media (prefers-color-scheme: dark) {
+  .has-singer-color {
+    --accent: var(--singer-d);
+    --accent-strong: color-mix(in srgb, var(--singer-d) 75%, #fff);
+    --accent-soft: color-mix(in srgb, var(--singer-d) 18%, #21161c);
+  }
 }
 
 *,
@@ -111,14 +164,14 @@ h2 {
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .btn-primary:hover {
   background: var(--accent-strong);
 }
 .btn-danger {
   color: var(--danger);
-  border-color: #f1c5c0;
+  border-color: var(--danger-border);
 }
 .btn-sm {
   min-height: 30px;
@@ -193,7 +246,7 @@ h2 {
   color: var(--accent-strong);
 }
 .badge-danger {
-  background: #fde8e6;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 

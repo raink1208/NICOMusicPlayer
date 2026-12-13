@@ -382,7 +382,7 @@ watch(
   height: 16px;
   border-radius: 50%;
   background: var(--accent);
-  border: 2px solid #fff;
+  border: 2px solid var(--surface);
   box-shadow: 0 0 0 1px var(--accent);
 }
 .range::-moz-range-thumb {
@@ -390,7 +390,7 @@ watch(
   height: 14px;
   border-radius: 50%;
   background: var(--accent);
-  border: 2px solid #fff;
+  border: 2px solid var(--surface);
 }
 .volume {
   max-width: 220px;
@@ -409,7 +409,7 @@ watch(
   width: 52px;
   height: 52px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .play-btn:hover {
   background: var(--accent-strong);
@@ -447,7 +447,7 @@ watch(
     bottom: 0;
     z-index: 40;
     border-top: 1px solid var(--border);
-    box-shadow: 0 -4px 16px rgb(60 20 40 / 10%);
+    box-shadow: var(--shadow-up);
     padding-bottom: env(safe-area-inset-bottom);
   }
   .dock.is-empty {

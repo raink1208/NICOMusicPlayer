@@ -21,6 +21,40 @@ function thumb(p: Performance) {
 const isCurrent = (p: Performance) => player.current?.performance.id === p.id
 const playable = (p: Performance) => p.video.status === 'available'
 
+// ---- タッチ端末用の「⋯」メニュー ----
+const menuFor = ref<number | null>(null)
+const menuUp = ref(false)
+const listEl = ref<HTMLElement | null>(null)
+
+function toggleMenu(index: number, e: MouseEvent) {
+  if (menuFor.value === index) {
+    menuFor.value = null
+    return
+  }
+  // 画面下端に近いときは上向きに開く
+  const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  menuUp.value = rect.bottom > window.innerHeight - 200
+  menuFor.value = index
+  nextTick(() => listEl.value?.querySelector<HTMLElement>('.perf-menu [role="menuitem"]')?.focus())
+}
+
+function closeMenu(returnFocus = false) {
+  const i = menuFor.value
+  menuFor.value = null
+  if (returnFocus && i !== null) listEl.value?.querySelector<HTMLElement>(`[data-more="${i}"]`)?.focus()
+}
+
+function menuAction(fn: () => void) {
+  fn()
+  closeMenu()
+}
+
+function onDocPointer(e: PointerEvent) {
+  if (menuFor.value !== null && !(e.target as HTMLElement | null)?.closest('.perf-more-wrap')) closeMenu()
+}
+onMounted(() => document.addEventListener('pointerdown', onDocPointer))
+onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointer))
+
 function playFromHere(index: number) {
   const p = props.items[index]
   if (!p) return
@@ -34,7 +68,7 @@ function playFromHere(index: number) {
 </script>
 
 <template>
-  <ol class="perf-list" :class="{ 'is-setlist': setlist }">
+  <ol ref="listEl" class="perf-list" :class="{ 'is-setlist': setlist }">
     <li
       v-for="(p, i) in items"
       :key="p.id"
@@ -74,6 +108,7 @@ function playFromHere(index: number) {
         <div v-if="p.note" class="perf-note">{{ p.note }}</div>
       </div>
 
+      <!-- PC: ホバー・フォーカス時だけ表示するボタン -->
       <div class="perf-actions">
         <button class="icon-btn" type="button" aria-label="次に再生" title="次に再生" :disabled="!playable(p)" @click="player.playNext([p])">
           <AppIcon name="playNext" />
@@ -84,6 +119,32 @@ function playFromHere(index: number) {
         <button class="icon-btn" type="button" aria-label="プレイリストに追加" title="プレイリストに追加" @click="dialog.open([p.id])">
           <AppIcon name="playlistAdd" />
         </button>
+      </div>
+
+      <!-- タッチ端末: 「⋯」メニューにまとめる -->
+      <div class="perf-more-wrap" @keydown.esc="closeMenu(true)">
+        <button
+          class="icon-btn"
+          type="button"
+          :data-more="i"
+          :aria-label="`${p.song.title} のメニュー`"
+          aria-haspopup="menu"
+          :aria-expanded="menuFor === i"
+          @click="toggleMenu(i, $event)"
+        >
+          <AppIcon name="more" />
+        </button>
+        <div v-if="menuFor === i" class="perf-menu" :class="{ 'is-up': menuUp }" role="menu">
+          <button type="button" role="menuitem" :disabled="!playable(p)" @click="menuAction(() => player.playNext([p]))">
+            <AppIcon name="playNext" :size="18" />次に再生
+          </button>
+          <button type="button" role="menuitem" :disabled="!playable(p)" @click="menuAction(() => player.enqueue([p]))">
+            <AppIcon name="add" :size="18" />キューの最後に追加
+          </button>
+          <button type="button" role="menuitem" @click="menuAction(() => dialog.open([p.id]))">
+            <AppIcon name="playlistAdd" :size="18" />プレイリストに追加
+          </button>
+        </div>
       </div>
     </li>
   </ol>
@@ -97,7 +158,6 @@ function playFromHere(index: number) {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow: hidden;
 }
 .perf {
   display: flex;
@@ -106,8 +166,16 @@ function playFromHere(index: number) {
   padding: 10px 12px;
   border-top: 1px solid var(--border);
 }
+/* メニューがはみ出せるよう一覧に overflow: hidden を付けないので、角の丸みは行側で付ける */
 .perf:first-child {
   border-top: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.perf:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.perf:only-child {
+  border-radius: var(--radius);
 }
 .perf.is-current {
   background: var(--accent-soft);
@@ -215,25 +283,85 @@ function playFromHere(index: number) {
 .perf-actions {
   display: flex;
   flex: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.perf:hover .perf-actions,
+.perf:focus-within .perf-actions,
+.perf.is-current .perf-actions {
+  opacity: 1;
+}
+
+.perf-more-wrap {
+  position: relative;
+  flex: none;
+  display: none;
+}
+.perf-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  min-width: 200px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.perf-menu.is-up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.perf-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.perf-menu button:hover {
+  background: var(--surface-2);
+}
+.perf-menu button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ホバーできない端末（タッチ）では「⋯」メニューに切り替える */
+@media (hover: none), (pointer: coarse) {
+  .perf-actions {
+    display: none;
+  }
+  .perf-more-wrap {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perf-actions,
+  .perf-play {
+    transition: none;
+  }
 }
 
 @media (max-width: 640px) {
   .perf {
     gap: 8px;
     padding: 8px;
-    flex-wrap: wrap;
   }
   .perf-thumb {
     width: 96px;
     height: 54px;
-  }
-  .perf-body {
-    flex-basis: calc(100% - 112px);
-  }
-  .perf-actions {
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: -6px;
   }
   .perf-no {
     display: none;

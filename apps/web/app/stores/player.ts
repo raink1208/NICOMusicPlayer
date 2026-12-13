@@ -378,10 +378,24 @@ export const usePlayerStore = defineStore('player', () => {
     pendingAutoplay = false
   }
 
+  /**
+   * 字幕をオフにする。YouTube のユーザー設定や動画の設定で字幕が自動表示されることがあるため、
+   * 動画を読み込み直すたびに字幕モジュールを外す（非公式 API のため、無ければ何もしない）
+   */
+  function hideCaptions() {
+    try {
+      player?.unloadModule?.('captions')
+      player?.unloadModule?.('cc')
+    } catch {
+      // 非公式 API の失敗は再生に影響させない
+    }
+  }
+
   function onStateChange(e: YTPlayerEvent<number>) {
     const state = e.data
     switch (state) {
       case STATE.PLAYING:
+        hideCaptions()
         if (awaitingStart && player?.getVideoData()?.video_id === current.value?.performance.video.id) {
           awaitingStart = false
         }
@@ -448,6 +462,7 @@ export const usePlayerStore = defineStore('player', () => {
         disablekb: 1, // キーボード操作を無効化
         fs: 0, // 全画面ボタンを非表示
         iv_load_policy: 3, // アノテーションを非表示
+        cc_load_policy: 0, // 字幕を既定で表示しない（ユーザー設定で出る場合は hideCaptions で消す）
         origin: window.location.origin,
       },
       events: { onReady, onStateChange, onError },

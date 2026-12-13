@@ -34,7 +34,7 @@ const toast = useToastStore()
   gap: 8px;
   padding: 6px 6px 6px 14px;
   border-radius: var(--radius-sm);
-  background: #2b1d25;
+  background: var(--toast-bg);
   color: #fff;
   box-shadow: var(--shadow);
   pointer-events: auto;

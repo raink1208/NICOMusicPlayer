@@ -131,7 +131,7 @@ function onKeydown(e: KeyboardEvent) {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgb(30 10 20 / 45%);
+  background: var(--overlay);
 }
 .panel {
   width: min(440px, 100%);

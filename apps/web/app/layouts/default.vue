@@ -1,9 +1,25 @@
 <script setup lang="ts">
+import { accentPair } from '~/utils/themeColor'
+
 const player = usePlayerStore()
+
+/** 再生中の曲の歌唱者の色をサイト全体のアクセント色にする（コラボ相手の色を優先） */
+const singerAccent = computed(() => {
+  const singers = player.current?.performance.singers ?? []
+  const s = singers.find((x) => !x.isMain && x.themeColor) ?? singers.find((x) => x.themeColor)
+  return accentPair(s?.themeColor)
+})
+const singerStyle = computed(() =>
+  singerAccent.value ? { '--singer-l': singerAccent.value.light, '--singer-d': singerAccent.value.dark } : undefined,
+)
 </script>
 
 <template>
-  <div class="layout" :class="{ 'has-queue': player.queue.length > 0 }">
+  <div
+    class="layout"
+    :class="{ 'has-queue': player.queue.length > 0, 'has-singer-color': !!singerAccent }"
+    :style="singerStyle"
+  >
     <a class="skip-link" href="#main">本文へ移動</a>
     <AppHeader />
     <div class="layout-body">

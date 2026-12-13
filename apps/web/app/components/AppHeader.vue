@@ -65,7 +65,7 @@ function submit() {
   gap: 12px;
   height: var(--header-h);
   padding: 0 12px;
-  background: rgb(255 255 255 / 92%);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }

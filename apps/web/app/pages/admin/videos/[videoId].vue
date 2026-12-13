@@ -551,7 +551,7 @@ onBeforeRouteLeave(() => (dirty.value ? window.confirm('保存していない変
   background: var(--surface);
 }
 .srow.is-overlap {
-  border-color: #e8b04b;
+  border-color: var(--warn-border);
 }
 .srow.has-error {
   border-color: var(--danger);
@@ -638,7 +638,7 @@ onBeforeRouteLeave(() => (dirty.value ? window.confirm('保存していない変
 .schip[aria-pressed='true'] {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .note {
   min-width: 200px;
@@ -652,7 +652,7 @@ onBeforeRouteLeave(() => (dirty.value ? window.confirm('保存していない変
   color: var(--danger);
 }
 .warn {
-  color: #8a5a00;
+  color: var(--warn);
 }
 .srow-actions {
   display: flex;

@@ -16,6 +16,8 @@ export interface YTPlayer {
   mute(): void
   unMute(): void
   destroy(): void
+  /** 非公式。字幕モジュール（'captions' / 'cc'）の読み込みを解除して字幕を消す */
+  unloadModule?(name: string): void
 }
 
 export interface YTPlayerEvent<T = unknown> {
