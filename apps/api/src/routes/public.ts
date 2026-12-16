@@ -6,6 +6,7 @@ import {
   randomQuerySchema,
   videoListQuerySchema,
   type Singer,
+  type SiteStats,
   type VideoSummary,
 } from '@nico/shared'
 import { performanceSingers, performances, singers, songs, tags, videos } from '../db/schema'
@@ -53,6 +54,16 @@ export const publicRoutes = new Hono<AppEnv>()
       performanceCount: stats?.performanceCount ?? 0,
       videoCount: stats?.videoCount ?? 0,
     })
+  })
+
+  /** サイト全体の集計（歌枠の本数・歌唱のある楽曲の数） */
+  .get('/stats', publicCache(), async (c) => {
+    const db = c.var.db
+    const [utawaku, sung] = await Promise.all([
+      db.select({ n: sql<number>`count(*)` }).from(videos).where(eq(videos.kind, 'utawaku')).get(),
+      db.select({ n: sql<number>`count(DISTINCT ${performances.songId})` }).from(performances).get(),
+    ])
+    return c.json({ utawakuCount: utawaku?.n ?? 0, songCount: sung?.n ?? 0 } satisfies SiteStats)
   })
 
   /** 歌唱の検索 */

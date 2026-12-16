@@ -15,6 +15,14 @@ export interface Singer extends SingerSummary {
   sortOrder: number
 }
 
+/** サイト全体の集計（トップページのプロフィール用） */
+export interface SiteStats {
+  /** 登録されている歌枠の本数（再生不可の動画も含む） */
+  utawakuCount: number
+  /** 歌唱が 1 件以上ある楽曲の数（同じ曲は 1 曲と数える） */
+  songCount: number
+}
+
 export interface VideoSummary {
   id: string
   kind: VideoKind

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { unwrap } from '~/utils/api'
 
-const [{ data: singers }, { data: recent }, { data: covers }, { data: utawaku }] = await Promise.all([
+const [{ data: singers }, { data: recent }, { data: covers }, { data: utawaku }, { data: stats }] = await Promise.all([
   useApiData('singers', (api) => unwrap(api.api.singers.$get())),
   useApiData('recent-performances', (api) => unwrap(api.api.performances.$get({ query: { limit: '12' } }))),
   useApiData('recent-covers', (api) => unwrap(api.api.videos.$get({ query: { kind: 'cover', limit: '30' } }))),
   useApiData('recent-utawaku', (api) => unwrap(api.api.videos.$get({ query: { kind: 'utawaku', limit: '30' } }))),
+  // 集計が取れなくてもトップページは表示する（プロフィールの数字だけ出さない）
+  useApiData('site-stats', (api) => unwrap(api.api.stats.$get()), { fatal: false }),
 ])
 
 const main = computed(() => singers.value?.find((s) => s.isMain) ?? null)
@@ -37,9 +39,10 @@ useSeoMeta({
 
 <template>
   <div class="page">
-    <h1 class="visually-hidden">{{ main?.name ?? 'NICOMusicPlayer' }}の歌</h1>
+    <ProfileCard v-if="main" :singer="main" :stats="stats ?? null" />
+    <h1 v-else class="visually-hidden">NICOMusicPlayerの歌</h1>
 
-    <section class="section first" aria-labelledby="videos-head">
+    <section class="section" :class="{ first: !main }" aria-labelledby="videos-head">
       <div class="section-head">
         <h2 id="videos-head">動画</h2>
         <div class="row">

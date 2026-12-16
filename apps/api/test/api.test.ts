@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Performance, PerformancePage, PlaylistDetail } from '@nico/shared'
+import type { Performance, PerformancePage, PlaylistDetail, SiteStats } from '@nico/shared'
 import { checkVideoStatuses } from '../src/services/videos'
 import { createDb } from '../src/db/client'
 import { IDS, api, env, json, loginAs, seedBase, seedSetlists, setupDb, youtubeItem } from './helpers'
@@ -32,6 +32,19 @@ describe('公開 API', () => {
     const body = await json<Array<{ slug: string; isMain: boolean }>>(res)
     expect(body[0]).toMatchObject({ slug: 'niko', isMain: true })
     expect(body).toHaveLength(3)
+  })
+
+  it('集計: 歌枠の本数と、歌唱のある楽曲の数（重複なし）', async () => {
+    // セトリ未登録なら楽曲は 0（楽曲テーブルに登録があっても数えない）
+    const before = await json<SiteStats>(await api('/api/stats'))
+    expect(before).toEqual({ utawakuCount: 2, songCount: 0 })
+
+    // カタオモイ・G4L は 2 回ずつ歌っているが 1 曲と数える。歌ってみたは歌枠に数えない
+    await seedSetlists()
+    const res = await api('/api/stats')
+    expect(res.status).toBe(200)
+    expect(res.headers.get('Cache-Control')).toContain('public')
+    expect(await json<SiteStats>(res)).toEqual({ utawakuCount: 2, songCount: 4 })
   })
 
   it('キーワード検索は ひらがな/カタカナ・全角/半角・大小文字 を同一視する', async () => {
