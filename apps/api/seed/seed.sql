@@ -3,7 +3,7 @@
 -- 判決にこのチャンネル ID は未決事項 #2 のため未設定（管理画面の歌唱者管理で登録する）。
 
 INSERT INTO singers (id, slug, is_main, name, name_kana, youtube_channel_id, icon_url, theme_color, sort_order, created_at, updated_at) VALUES
-  (1, 'niko', 1, '判決にこ', 'はんけつにこ', NULL, NULL, NULL, 0, '2026-11-24T00:00:00.000Z', '2026-11-24T00:00:00.000Z'),
+  (1, 'nico', 1, '判決にこ', 'ジャッジメントにこ', NULL, NULL, NULL, 0, '2026-11-24T00:00:00.000Z', '2026-11-24T00:00:00.000Z'),
   (2, 'munya', 0, '夜綴むにゃ', NULL, NULL, NULL, NULL, 1, '2026-11-24T00:00:00.000Z', '2026-11-24T00:00:00.000Z'),
   (3, 'rei', 0, '歌凪れい', NULL, NULL, NULL, NULL, 2, '2026-11-24T00:00:00.000Z', '2026-11-24T00:00:00.000Z'),
   (4, 'mea', 0, 'ひつじのめあ', NULL, NULL, NULL, NULL, 3, '2026-11-24T00:00:00.000Z', '2026-11-24T00:00:00.000Z');

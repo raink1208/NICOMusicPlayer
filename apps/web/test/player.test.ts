@@ -78,7 +78,7 @@ function perf(title: string, opts: Partial<{ videoId: string; start: number; end
     endSec: opts.end ?? 200,
     note: null,
     song: { id, title, artist: '' },
-    singers: [{ id: 1, slug: 'niko', name: '判決にこ', isMain: true, themeColor: null }],
+    singers: [{ id: 1, slug: 'nico', name: '判決にこ', isMain: true, themeColor: null }],
     video: {
       id: opts.videoId ?? `vid${String(id).padStart(8, '0')}`,
       kind: 'utawaku',

@@ -40,7 +40,7 @@ export async function json<T = any>(res: Response): Promise<T> {
 }
 
 export const IDS = {
-  niko: 1,
+  nico: 1,
   munya: 2,
   rei: 3,
   utawaku: 'utawaku0001',
@@ -54,16 +54,16 @@ export async function seedBase() {
   await env.DB.batch([
     env.DB.prepare(
       `INSERT INTO singers (id, slug, is_main, name, name_kana, youtube_channel_id, sort_order, created_at, updated_at) VALUES
-       (1, 'niko', 1, '判決にこ', 'はんけつにこ', 'UCniko0000000000000000aa', 0, ?1, ?1),
+       (1, 'nico', 1, '判決にこ', 'ジャッジメントにこ', 'UCnico0000000000000000aa', 0, ?1, ?1),
        (2, 'munya', 0, '夜綴むにゃ', NULL, 'UCmunya000000000000000aa', 1, ?1, ?1),
        (3, 'rei', 0, '歌凪れい', NULL, NULL, 2, ?1, ?1)`,
     ).bind(now),
     env.DB.prepare(
       `INSERT INTO videos (id, kind, title, search_text, channel_id, channel_title, is_own_channel, owner_singer_id,
          published_at, duration_sec, thumbnail_url, status, created_at, updated_at) VALUES
-       ('utawaku0001', 'utawaku', '【歌枠】まったり歌う', 'まったり', 'UCniko0000000000000000aa', 'にこch', 1, 1, '2026-01-01T12:00:00.000Z', 8000, NULL, 'available', ?1, ?1),
+       ('utawaku0001', 'utawaku', '【歌枠】まったり歌う', 'まったり', 'UCnico0000000000000000aa', 'にこch', 1, 1, '2026-01-01T12:00:00.000Z', 8000, NULL, 'available', ?1, ?1),
        ('collab00001', 'utawaku', '【コラボ歌枠】むにゃと', 'こらぼ', 'UCmunya000000000000000aa', 'むにゃch', 0, 2, '2026-02-01T12:00:00.000Z', 4000, NULL, 'available', ?1, ?1),
-       ('cover000001', 'cover', '【歌ってみた】G4L', 'g4l', 'UCniko0000000000000000aa', 'にこch', 1, 1, '2025-12-01T12:00:00.000Z', 240, NULL, 'available', ?1, ?1)`,
+       ('cover000001', 'cover', '【歌ってみた】G4L', 'g4l', 'UCnico0000000000000000aa', 'にこch', 1, 1, '2025-12-01T12:00:00.000Z', 240, NULL, 'available', ?1, ?1)`,
     ).bind(now),
     env.DB.prepare(
       `INSERT INTO songs (id, title, title_kana, artist, artist_kana, search_text, sort_key, created_at, updated_at) VALUES
@@ -79,9 +79,9 @@ export async function seedSetlists() {
     method: 'PUT',
     json: {
       performances: [
-        { songId: 1, startSec: 478, endSec: 712, singerIds: [IDS.niko] },
-        { songId: 2, startSec: 966, endSec: 1172, singerIds: [IDS.niko], note: '2番まで' },
-        { song: { title: 'ふわふわ時間', artist: '放課後ティータイム' }, startSec: 1450, endSec: 1680, singerIds: [IDS.niko] },
+        { songId: 1, startSec: 478, endSec: 712, singerIds: [IDS.nico] },
+        { songId: 2, startSec: 966, endSec: 1172, singerIds: [IDS.nico], note: '2番まで' },
+        { song: { title: 'ふわふわ時間', artist: '放課後ティータイム' }, startSec: 1450, endSec: 1680, singerIds: [IDS.nico] },
       ],
     },
   })
@@ -90,15 +90,15 @@ export async function seedSetlists() {
     method: 'PUT',
     json: {
       performances: [
-        { songId: 1, startSec: 100, endSec: 300, singerIds: [IDS.niko, IDS.munya] },
-        { song: { title: 'G4L', artist: '' }, startSec: 400, endSec: 600, singerIds: [IDS.niko, IDS.munya, IDS.rei] },
+        { songId: 1, startSec: 100, endSec: 300, singerIds: [IDS.nico, IDS.munya] },
+        { song: { title: 'G4L', artist: '' }, startSec: 400, endSec: 600, singerIds: [IDS.nico, IDS.munya, IDS.rei] },
       ],
     },
   })
   if (res.status !== 200) throw new Error(`seed collab failed: ${await res.text()}`)
   res = await api(`/api/admin/videos/${IDS.cover}/performances`, {
     method: 'PUT',
-    json: { performances: [{ song: { title: 'G4L', artist: '' }, startSec: 0, endSec: 240, singerIds: [IDS.niko] }] },
+    json: { performances: [{ song: { title: 'G4L', artist: '' }, startSec: 0, endSec: 240, singerIds: [IDS.nico] }] },
   })
   if (res.status !== 200) throw new Error(`seed cover failed: ${await res.text()}`)
 }
@@ -125,7 +125,7 @@ export function youtubeItem(id: string, opts: { title?: string; channelId?: stri
     id,
     snippet: {
       title: opts.title ?? `動画 ${id}`,
-      channelId: opts.channelId ?? 'UCniko0000000000000000aa',
+      channelId: opts.channelId ?? 'UCnico0000000000000000aa',
       channelTitle: 'にこch',
       publishedAt: '2026-03-01T10:00:00Z',
       thumbnails: { high: { url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } },

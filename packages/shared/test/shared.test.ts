@@ -92,8 +92,8 @@ describe('parseIsoDuration', () => {
 
 describe('schemas', () => {
   it('検索クエリの既定値と配列化', () => {
-    const q = performanceSearchQuerySchema.parse({ singer: 'niko', tag: ['1', '2'] })
-    expect(q.singer).toEqual(['niko'])
+    const q = performanceSearchQuerySchema.parse({ singer: 'nico', tag: ['1', '2'] })
+    expect(q.singer).toEqual(['nico'])
     expect(q.tag).toEqual([1, 2])
     expect(q.sort).toBe('new')
     expect(q.limit).toBe(50)

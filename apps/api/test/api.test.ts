@@ -30,7 +30,7 @@ describe('公開 API', () => {
     const res = await api('/api/singers')
     expect(res.status).toBe(200)
     const body = await json<Array<{ slug: string; isMain: boolean }>>(res)
-    expect(body[0]).toMatchObject({ slug: 'niko', isMain: true })
+    expect(body[0]).toMatchObject({ slug: 'nico', isMain: true })
     expect(body).toHaveLength(3)
   })
 
@@ -80,7 +80,7 @@ describe('公開 API', () => {
   it('歌唱者は メイン歌唱者 → 表示順 で並ぶ', async () => {
     await seedSetlists()
     const body = await json<PerformancePage>(await api('/api/performances?singer=rei'))
-    expect(body.items[0]!.singers.map((s) => s.slug)).toEqual(['niko', 'munya', 'rei'])
+    expect(body.items[0]!.singers.map((s) => s.slug)).toEqual(['nico', 'munya', 'rei'])
   })
 
   it('カーソル方式のページングで全件を重複なく取得できる', async () => {
@@ -124,7 +124,7 @@ describe('公開 API', () => {
     await seedSetlists()
     const video = await json(await api(`/api/videos/${IDS.utawaku}`))
     expect(video.performances.map((p: Performance) => p.startSec)).toEqual([478, 966, 1450])
-    expect(video.owner.slug).toBe('niko')
+    expect(video.owner.slug).toBe('nico')
     const song = await json(await api('/api/songs/1'))
     expect(song.performances).toHaveLength(2)
     expect((await api('/api/songs/999')).status).toBe(404)
@@ -146,7 +146,7 @@ describe('管理 API: セトリ', () => {
   it('終了秒は動画の長さ以下', async () => {
     const res = await api(`/api/admin/videos/${IDS.cover}/performances`, {
       method: 'PUT',
-      json: { performances: [{ songId: 1, startSec: 0, endSec: 241, singerIds: [IDS.niko] }] },
+      json: { performances: [{ songId: 1, startSec: 0, endSec: 241, singerIds: [IDS.nico] }] },
     })
     expect(res.status).toBe(400)
   })
@@ -156,8 +156,8 @@ describe('管理 API: セトリ', () => {
       method: 'PUT',
       json: {
         performances: [
-          { songId: 1, startSec: 100, endSec: 300, singerIds: [IDS.niko] },
-          { songId: 2, startSec: 250, endSec: 400, singerIds: [IDS.niko] },
+          { songId: 1, startSec: 100, endSec: 300, singerIds: [IDS.nico] },
+          { songId: 2, startSec: 250, endSec: 400, singerIds: [IDS.nico] },
         ],
       },
     })
@@ -174,9 +174,9 @@ describe('管理 API: セトリ', () => {
       json: {
         performances: [
           // a と b の区間を入れ替え、c を削除、新しい行を追加
-          { id: a!.id, songId: a!.song.id, startSec: b!.startSec, endSec: b!.endSec, singerIds: [IDS.niko, IDS.rei] },
-          { id: b!.id, songId: b!.song.id, startSec: a!.startSec, endSec: a!.endSec, singerIds: [IDS.niko] },
-          { song: { title: '名前のない怪物', artist: 'EGOIST' }, startSec: 3000, endSec: 3300, singerIds: [IDS.niko] },
+          { id: a!.id, songId: a!.song.id, startSec: b!.startSec, endSec: b!.endSec, singerIds: [IDS.nico, IDS.rei] },
+          { id: b!.id, songId: b!.song.id, startSec: a!.startSec, endSec: a!.endSec, singerIds: [IDS.nico] },
+          { song: { title: '名前のない怪物', artist: 'EGOIST' }, startSec: 3000, endSec: 3300, singerIds: [IDS.nico] },
         ],
       },
     })
@@ -185,7 +185,7 @@ describe('管理 API: セトリ', () => {
     expect(after).toHaveLength(3)
     expect(after[0]).toMatchObject({ id: b!.id, startSec: a!.startSec })
     expect(after[1]).toMatchObject({ id: a!.id, startSec: b!.startSec })
-    expect(after[1]!.singers.map((s) => s.slug)).toEqual(['niko', 'rei'])
+    expect(after[1]!.singers.map((s) => s.slug)).toEqual(['nico', 'rei'])
     expect(after.find((p) => p.id === c!.id)).toBeUndefined()
     expect(after[2]!.song.title).toBe('名前のない怪物')
     // is_collab が更新されている
@@ -217,7 +217,7 @@ describe('管理 API: 認可', () => {
   })
 
   it('歌唱者のスラッグ重複は 409', async () => {
-    const res = await api('/api/admin/singers', { json: { name: 'x', slug: 'niko' } })
+    const res = await api('/api/admin/singers', { json: { name: 'x', slug: 'nico' } })
     expect(res.status).toBe(409)
   })
 })
@@ -234,7 +234,7 @@ describe('管理 API: 動画登録と公開状態チェック', () => {
     expect(video).toMatchObject({ isOwnChannel: false, ownerSingerId: IDS.munya, durationSec: 217 })
     expect(video.performances).toHaveLength(1)
     expect(video.performances[0]).toMatchObject({ startSec: 0, endSec: 217, song: { title: 'メランコリック' } })
-    expect(video.performances[0].singers.map((s: { slug: string }) => s.slug)).toEqual(['niko', 'munya'])
+    expect(video.performances[0].singers.map((s: { slug: string }) => s.slug)).toEqual(['nico', 'munya'])
 
     expect((await api('/api/admin/videos', { json: { input: 'newcover001', kind: 'cover' } })).status).toBe(409)
   })
