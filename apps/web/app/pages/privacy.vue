@@ -5,7 +5,7 @@ useSeoMeta({ title: 'プライバシーポリシー' })
 <template>
   <article class="page prose">
     <h1>プライバシーポリシー</h1>
-    <p class="muted">最終更新日: 2026年11月24日（ドラフト。運営者名・連絡先は公開前に記入してください）</p>
+    <p class="muted">最終更新日: 2026年12月17日</p>
 
     <h2>1. 取得する情報</h2>
     <p>Google アカウントでログインした場合、次の情報だけを保存します。メールアドレスは保存しません。</p>
@@ -41,7 +41,8 @@ useSeoMeta({ title: 'プライバシーポリシー' })
     <p>「アカウント設定」からアカウントを削除すると、保存している情報とプレイリストをすべて削除します。</p>
 
     <h2>7. お問い合わせ</h2>
-    <p>連絡先: 未定</p>
+    <p>連絡先: contact@nico.fans</p>
+    <p>X(旧Twitter): <a href="https://x.com/rain1208_v">rain1208_v</a></p>
   </article>
 </template>
 
